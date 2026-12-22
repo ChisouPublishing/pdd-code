@@ -68,4 +68,4 @@ scripts/check_all.sh                      # 上の全部
 
 MIT（`LICENSE`）
 
-本の中のパスは `pdd-code/...` と書いてある。このリポジトリの一番上からの場所と同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` は第16章のひな形である。このリポジトリでは同じファイルを `.github/workflows/pdd-verify.yml` に置き、`main` への Push とプルリクエストのたびに GitHub Actions で動かしている（結果は `VALIDATION.md` と `results/ci/`）。
+本の中のパスは `pdd-code/...` と書いてある。このリポジトリの最上位フォルダーからの相対パスと同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` は第16章のひな形である。このリポジトリでは同じファイルを `.github/workflows/pdd-verify.yml` に置き、`main` へのプッシュとプルリクエストのたびに GitHub Actions で動かしている（結果は `VALIDATION.md` と `results/ci/`）。
