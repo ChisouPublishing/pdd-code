@@ -1,9 +1,9 @@
 # Chapter 16 — GitHub Actions template: proof check as a merge gate.
 # Copy to .github/workflows/pdd-verify.yml in your repository.
 #
-# Status in this book: the steps below are the ones scripts/check_all.sh
-# runs locally. The workflow itself has NOT been run on GitHub Actions yet
-# (see VALIDATION.md). Pin VERUS_RELEASE and the toolchain together: each
+# Status in this book: run on GitHub Actions (ubuntu-latest) on 2026-12-22
+# in github.com/ChisouPublishing/pdd-code; both jobs passed (see
+# VALIDATION.md). Pin VERUS_RELEASE and the toolchain together: each
 # Verus release names the Rust toolchain it needs in version.json.
 name: pdd-verify
 
@@ -20,7 +20,7 @@ jobs:
   proofs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install the Rust toolchain Verus needs
         run: |
@@ -49,7 +49,7 @@ jobs:
         if: always()
         run: python3 scripts/label_report.py >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: proof-results
@@ -58,7 +58,7 @@ jobs:
   trusted-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Trusted boundary tests (Tested)
         working-directory: trusted
         run: cargo test
