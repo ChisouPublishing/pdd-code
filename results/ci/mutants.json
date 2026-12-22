@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-22T01:36:58",
+  "results": [
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "M1",
+      "target": "shipping_fee: subtotal >= 5000 ==> fee == 0",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ subtotal_cents >= 5000 ==> fee == 0,",
+      "ok": true,
+      "seconds": 0.77
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "M2",
+      "target": "shipping_fee: subtotal < 5000 ==> fee == 500",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ subtotal_cents < 5000 ==> fee == 500,",
+      "ok": true,
+      "seconds": 0.77
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "M3",
+      "target": "abs: r >= 0",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ r >= 0,",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "M4",
+      "target": "sum: total == sum_spec(v@)",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "invariant not satisfied at end of loop body @ total == sum_spec(v@.subrange(0, i as int)),",
+      "ok": true,
+      "seconds": 0.77
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M1",
+      "target": "(2) withdrawn",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok ==> final(balances)@[from as int] == old(balances)@[from as int] - amount, | postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int]",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M2",
+      "target": "(3) deposited / (4) conservation",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok ==> final(balances)@[to as int] == old(balances)@[to as int] + amount, | postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int]",
+      "ok": true,
+      "seconds": 0.76
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M3",
+      "target": "(1) succeeds only when funded",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok <==> (amount <= old(balances)@[from as int] | postcondition not satisfied @ ok ==> final(balances)@[from as int] == old(balances)@[from as int] - amount,",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M4",
+      "target": "(6) refusal changes nothing",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int] | postcondition not satisfied @ !ok ==> final(balances)@ == old(balances)@,",
+      "ok": true,
+      "seconds": 0.74
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M5",
+      "target": "complete: Completed at most once",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ changed <==> *old(state) == PaymentState::Pending,",
+      "ok": true,
+      "seconds": 0.72
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "M6",
+      "target": "(5) every other account is untouched",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ forall|k: int|",
+      "ok": true,
+      "seconds": 0.79
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M1",
+      "target": "(5) token bound to the checked account",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ r is Some ==> r == Some(Token { account_id: account.id, issued_at: now }),",
+      "ok": true,
+      "seconds": 0.69
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M2",
+      "target": "(2) right password always gets a token",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ may_log_in(account, password@, now) ==> r is Some,",
+      "ok": true,
+      "seconds": 0.69
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M3",
+      "target": "(3) never for a locked account",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ account.locked ==> r is None,",
+      "ok": true,
+      "seconds": 0.69
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M4",
+      "target": "(1) only with the right password",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ r is Some ==> password_matches(account.password_hash@, password@),",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M5",
+      "target": "can_delete: admin or owner only",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok <==> (role == Role::Admin || caller == owner),",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "M6",
+      "target": "(4) never after expiry",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ now >= account.expires_at ==> r is None,",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "M1",
+      "target": "ship: Created → Shipped is illegal (skips payment)",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok <==> can_transition(old(o).state, OrderState::Shipped),",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "M2",
+      "target": "order_inv: shipped at most once",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ order_inv(*final(o)),",
+      "ok": true,
+      "seconds": 0.72
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "M3",
+      "target": "cancel: Shipped → Cancelled is illegal",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ order_inv(*final(o)), | postcondition not satisfied @ ok <==> can_transition(old(o).state, OrderState::Cancelled),",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "M1",
+      "target": "stock_inv: reserved <= capacity",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ stock_inv(*final(s)), | possible arithmetic underflow/overflow @ s.reserved = s.reserved + n;",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "M2",
+      "target": "ring_slot: slot < cap",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ slot < cap,",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "M1",
+      "target": "resolve: never above root",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "invariant not satisfied at end of loop body @ out@.len() >= root@.len(), | assertion failed @ assert(out@.subrange(0, root@.len() as int) =~= root@);",
+      "ok": true,
+      "seconds": 0.89
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "M2",
+      "target": "is_allowed: only listed commands",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ ok <==> allow@.contains(cmd),",
+      "ok": true,
+      "seconds": 0.83
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "M3",
+      "target": "may_switch_user: no path to uid 0",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "postcondition not satisfied @ current_uid != 0 && target_uid == 0 ==> !ok, | postcondition not satisfied @ ok ==> target_uid == current_uid || current_uid == 0,",
+      "ok": true,
+      "seconds": 0.87
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "id": "W1",
+      "target": "shipping_fee_weak: ensures true",
+      "expect": "survives",
+      "outcome": "survives",
+      "failed_at": "",
+      "ok": true,
+      "seconds": 0.72
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "id": "W3",
+      "target": "transfer_weak: deposit unspecified",
+      "expect": "survives",
+      "outcome": "survives",
+      "failed_at": "",
+      "ok": true,
+      "seconds": 0.74
+    },
+    {
+      "file": "verus/ch02_divide.rs",
+      "id": "V:divide",
+      "target": "divide: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "file": "verus/ch02_divide.rs",
+      "id": "V:price_per_item",
+      "target": "price_per_item: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.67
+    },
+    {
+      "file": "verus/ch02_divide.rs",
+      "id": "V:per_item",
+      "target": "per_item: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "V:abs",
+      "target": "abs: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.72
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "V:shipping_fee",
+      "target": "shipping_fee: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "id": "V:sum",
+      "target": "sum: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.76
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "V:transfer",
+      "target": "transfer: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "id": "V:complete",
+      "target": "complete: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "V:verify_password",
+      "target": "verify_password: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "trusted (body not checked)",
+      "failed_at": "",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "V:login",
+      "target": "login: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.72
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "V:can_delete",
+      "target": "can_delete: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "id": "V:read_profile",
+      "target": "read_profile: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.7
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "V:ship",
+      "target": "ship: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "V:pay",
+      "target": "pay: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.67
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "id": "V:cancel",
+      "target": "cancel: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.68
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "V:reserve",
+      "target": "reserve: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.73
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "V:release",
+      "target": "release: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.69
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "V:get_checked",
+      "target": "get_checked: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "id": "V:ring_slot",
+      "target": "ring_slot: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "V:resolve",
+      "target": "resolve: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.82
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "V:is_allowed",
+      "target": "is_allowed: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.82
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "id": "V:may_switch_user",
+      "target": "may_switch_user: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.82
+    },
+    {
+      "file": "verus/ch13_contradiction.rs",
+      "id": "V:impossible",
+      "target": "impossible: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "VACUOUS (preconditions contradict)",
+      "failed_at": "",
+      "ok": true,
+      "seconds": 0.69
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "id": "V:shipping_fee_weak",
+      "target": "shipping_fee_weak: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.74
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "id": "V:login_deny_all",
+      "target": "login_deny_all: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.71
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "id": "V:transfer_weak",
+      "target": "transfer_weak: preconditions satisfiable",
+      "expect": "killed",
+      "outcome": "killed",
+      "failed_at": "assertion failed @ proof { assert(false); }",
+      "ok": true,
+      "seconds": 0.72
+    }
+  ],
+  "all_ok": true
+}

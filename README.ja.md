@@ -15,7 +15,7 @@
 | `mutants/` | `ensures` の節ごとに 1 つ植えるバグ（*killed* を期待）と、弱い仕様のミュータント（*survives* を期待）。 | — |
 | `trusted/` | Verus から見えない部分（時計・パスワード・ファイルシステム・ロック）のアダプターと、それを裏付けるテスト。 | Trusted＋Tested |
 | `scripts/` | `verify.py`、`mutants.py`（空虚さの検査を含む）、`check_mirror.py`、`label_report.py`、`check_all.sh` | |
-| `ci/pdd-verify.yml` | GitHub Actions のひな形（第16章） | |
+| `ci/pdd-verify.yml` | GitHub Actions のひな形（第16章）。このリポジトリでは `.github/workflows/` の写しが動く | |
 | `LABELS.md` | 4 ラベルの台帳：Proven／Tested／Trusted／Not applicable | |
 | `specs/001-checkout-core/` | 機能を Spec Kit の形で書いたもの（手書き） | |
 | `plans/`・`research/` | PDD Kit の `plans/__plan__.md` に倣った意図アーティファクト（手書き） | |
@@ -68,4 +68,4 @@ scripts/check_all.sh                      # 上の全部
 
 MIT（`LICENSE`）
 
-本の中のパスは `pdd-code/...` と書いてある。このリポジトリの一番上からの場所と同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` はひな形で、`.github/workflows/` には置いていない。そのため、このリポジトリで GitHub Actions は動かない。
+本の中のパスは `pdd-code/...` と書いてある。このリポジトリの一番上からの場所と同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` は第16章のひな形である。このリポジトリでは同じファイルを `.github/workflows/pdd-verify.yml` に置き、`main` への Push とプルリクエストのたびに GitHub Actions で動かしている（結果は `VALIDATION.md` と `results/ci/`）。

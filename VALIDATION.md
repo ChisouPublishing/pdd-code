@@ -10,7 +10,8 @@
 | 2026-12-22 | `scripts/mutants.py --vacuity` | same | **52/52 as expected**: 24 mutants killed (16 reported at one clause, 8 at two; ch07 M4 and ch12 M1 are caught at a loop invariant or assertion inside the body; `failed_at` in `results/mutants.json`), 2 weak-spec mutants survive, vacuity probes: 24 killed, `verify_password` trusted, `impossible` (ch13) VACUOUS. Total 19.6 s, max 0.45 s per run |
 | 2026-12-22 | `scripts/check_all.sh` | same + rustc stable | ALL OK (26.0 s wall clock) |
 | 2026-12-22 | `scripts/check_all.sh` on a fresh `git clone` of https://github.com/ChisouPublishing/pdd-code | same + rustc stable | ALL OK (27.7 s wall clock); `results/*.json` differ from the committed ones only in dates and seconds |
-| — | `ci/pdd-verify.yml` on GitHub Actions | — | **not run yet** |
+| 2026-12-22 | `.github/workflows/pdd-verify.yml` (copy of `ci/pdd-verify.yml`) on GitHub Actions, run 50945658764 | ubuntu-latest; Verus 0.2026.12.20.7c69201 (`verus-…-x86-linux.zip`), toolchain 1.100.1-x86_64-unknown-linux-gnu | both jobs passed (proofs 1 min 17 s, trusted-tests 17 s); same outcomes as macOS for all 15 files and 52 checks, including `failed_at`. Annotation: `actions/checkout@v4` and `upload-artifact@v4` target the deprecated Node.js 20 |
+| 2026-12-22 | same, after moving both actions to `@v7` (Node.js 24), run 50946050678 | same | both jobs passed (proofs 1 min 17 s, trusted-tests 14 s), no annotations; 15/15 and 52/52 as expected, outcomes identical to macOS; verify 0.66–0.84 s per file, mutants 38.1 s in total. Results in `results/ci/` |
 
 ## Fix needed on first run
 

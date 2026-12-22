@@ -10,5 +10,5 @@
 - [x] T006 Write ensures for FR-006 (`verus/ch12_sandbox.rs`)
 - [x] T007 Trusted adapters + tests (`trusted/`, `cargo test`)
 - [x] T008 Mutants for every FR (`mutants/*.json`)
-- [ ] T009 Run `scripts/check_all.sh` with Verus and record results in VALIDATION.md
-- [ ] T010 Run `ci/pdd-verify.yml` on GitHub Actions
+- [x] T009 Run `scripts/check_all.sh` with Verus and record results in VALIDATION.md
+- [x] T010 Run `ci/pdd-verify.yml` on GitHub Actions

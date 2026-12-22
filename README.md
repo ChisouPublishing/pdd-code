@@ -18,7 +18,7 @@ guardrails) — is built up chapter by chapter.
 | `mutants/` | One planted bug per `ensures` clause (expect *killed*), and weak-spec mutants (expect *survives*). | — |
 | `trusted/` | Plain-Rust adapters Verus cannot see (clock, password, file system, lock) and the tests that back them. | Trusted + Tested |
 | `scripts/` | `verify.py`, `mutants.py` (incl. vacuity probe), `check_mirror.py`, `label_report.py`, `check_all.sh` | |
-| `ci/pdd-verify.yml` | GitHub Actions template (Chapter 16) | |
+| `ci/pdd-verify.yml` | GitHub Actions template (Chapter 16); this repository runs a copy in `.github/workflows/` | |
 | `LABELS.md` | Four-label ledger: Proven / Tested / Trusted / Not applicable | |
 | `specs/001-checkout-core/` | The feature written in Spec Kit's layout (hand-written) | |
 | `plans/`, `research/` | Intent artifact in the spirit of PDD Kit's `plans/__plan__.md` (hand-written) | |
@@ -81,5 +81,6 @@ MIT (see `LICENSE`)
 
 Paths in the book are written `pdd-code/...`; they are relative to the root of
 this repository (`pdd-code/verus/ch08_transfer.rs` is `verus/ch08_transfer.rs`
-here). `ci/pdd-verify.yml` is a template and is not under `.github/workflows/`,
-so GitHub Actions does not run it in this repository.
+here). `ci/pdd-verify.yml` is the template shown in Chapter 16; this repository
+runs the same file as `.github/workflows/pdd-verify.yml` on every push to `main`
+and every pull request (results: `VALIDATION.md`, `results/ci/`).
