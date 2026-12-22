@@ -1,4 +1,4 @@
-# pdd-code — sample code for *Proof-Driven Development: Mathematical Software Engineering with Rust × Verus*
+# pdd-code — sample code for *Proof-Driven Development: Proving AI-Written Rust Code with Verus*
 
 [日本語版 README](README.ja.md)
 

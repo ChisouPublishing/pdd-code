@@ -1,4 +1,4 @@
-# pdd-code ——『証明駆動開発：Rust × Verus による数学的ソフトウェア工学』のサンプルコード
+# pdd-code ——『証明駆動開発：AI が書いた Rust のコードを Verus で証明する』のサンプルコード
 
 [English README](README.md)
 
