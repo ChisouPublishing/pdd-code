@@ -75,12 +75,14 @@ GitHub Next) is **not required** to run this code. The book shows where its
 `itai-gendler/pdd-kit` (Product-Driven Development, `npx pdd-toolkit`), a
 different project with the same abbreviation.
 
-## License
-
-MIT (see `LICENSE`)
+## Paths and CI
 
 Paths in the book are written `pdd-code/...`; they are relative to the root of
 this repository (`pdd-code/verus/ch08_transfer.rs` is `verus/ch08_transfer.rs`
 here). `ci/pdd-verify.yml` is the template shown in Chapter 16; this repository
 runs the same file as `.github/workflows/pdd-verify.yml` on every push to `main`
 and every pull request (results: `VALIDATION.md`, `results/ci/`).
+
+## License
+
+MIT (see `LICENSE`)

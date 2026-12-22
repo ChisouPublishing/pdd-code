@@ -64,8 +64,10 @@ scripts/check_all.sh                      # 上の全部
 
 このコードの実行に PDD Kit は**要らない**。本では、PDD Kit（githubnext/pdd-kit、MIT、Microsoft Research と GitHub Next の研究プロトタイプ）の `pdd-plan`／`pdd-prove`／`pdd-ship` がどこに当てはまるかを示す。略称が同じ別プロジェクト `itai-gendler/pdd-kit`（Product-Driven Development、`npx pdd-toolkit`）と取り違えないこと。
 
+## パスと CI
+
+本の中のパスは `pdd-code/...` と書いてある。このリポジトリの最上位フォルダーからの相対パスと同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` は第16章のひな形である。このリポジトリでは同じファイルを `.github/workflows/pdd-verify.yml` に置き、`main` へのプッシュとプルリクエストのたびに GitHub Actions で動かしている（結果は `VALIDATION.md` と `results/ci/`）。
+
 ## ライセンス
 
 MIT（`LICENSE`）
-
-本の中のパスは `pdd-code/...` と書いてある。このリポジトリの最上位フォルダーからの相対パスと同じである（`pdd-code/verus/ch08_transfer.rs` は、ここでは `verus/ch08_transfer.rs`）。`ci/pdd-verify.yml` は第16章のひな形である。このリポジトリでは同じファイルを `.github/workflows/pdd-verify.yml` に置き、`main` へのプッシュとプルリクエストのたびに GitHub Actions で動かしている（結果は `VALIDATION.md` と `results/ci/`）。
