@@ -9,6 +9,7 @@
 | 2026-12-22 | `scripts/verify.py` | Verus 0.2026.12.20.7c69201, toolchain 1.100.1-aarch64-apple-darwin, macOS arm64 | **15/15 as expected**: 9 files in `verus/` pass (0.37–0.45 s each), 6 files in `expect-fail/` fail at the intended line (`ch02_caller_no_requires.rs` added later the same day) (`results/expect-fail-output.txt`) |
 | 2026-12-22 | `scripts/mutants.py --vacuity` | same | **52/52 as expected**: 24 mutants killed (16 reported at one clause, 8 at two; ch07 M4 and ch12 M1 are caught at a loop invariant or assertion inside the body; `failed_at` in `results/mutants.json`), 2 weak-spec mutants survive, vacuity probes: 24 killed, `verify_password` trusted, `impossible` (ch13) VACUOUS. Total 19.6 s, max 0.45 s per run |
 | 2026-12-22 | `scripts/check_all.sh` | same + rustc stable | ALL OK (26.0 s wall clock) |
+| 2026-12-22 | `scripts/check_all.sh` on a fresh `git clone` of https://github.com/ChisouPublishing/pdd-code | same + rustc stable | ALL OK (27.7 s wall clock); `results/*.json` differ from the committed ones only in dates and seconds |
 | — | `ci/pdd-verify.yml` on GitHub Actions | — | **not run yet** |
 
 ## Fix needed on first run
