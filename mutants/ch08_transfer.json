@@ -1,0 +1,47 @@
+{
+  "file": "verus/ch08_transfer.rs",
+  "mutants": [
+    {
+      "id": "M1",
+      "target": "(2) withdrawn",
+      "find": "balances.set(from, from_balance - amount);",
+      "replace": "balances.set(from, from_balance - amount / 2);",
+      "expect": "killed"
+    },
+    {
+      "id": "M2",
+      "target": "(3) deposited / (4) conservation",
+      "find": "balances.set(to, to_balance + amount);",
+      "replace": "balances.set(to, to_balance);",
+      "expect": "killed"
+    },
+    {
+      "id": "M3",
+      "target": "(1) succeeds only when funded",
+      "find": "    if amount > from_balance {\n        return false;\n    }",
+      "replace": "    if amount > from_balance {\n        return true;\n    }",
+      "expect": "killed"
+    },
+    {
+      "id": "M4",
+      "target": "(6) refusal changes nothing",
+      "find": "    if to_balance > u64::MAX - amount {\n        return false;",
+      "replace": "    if to_balance > u64::MAX - amount {\n        balances.set(from, 0);\n        return false;",
+      "expect": "killed"
+    },
+    {
+      "id": "M5",
+      "target": "complete: Completed at most once",
+      "find": "        PaymentState::Completed => false,",
+      "replace": "        PaymentState::Completed => true,",
+      "expect": "killed"
+    },
+    {
+      "id": "M6",
+      "target": "(5) every other account is untouched",
+      "find": "    balances.set(to, to_balance + amount);\n    true",
+      "replace": "    balances.set(to, to_balance + amount);\n    if from > 0 && from - 1 != to {\n        balances.set(from - 1, 0);\n    }\n    true",
+      "expect": "killed"
+    }
+  ]
+}

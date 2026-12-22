@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-22T00:30:14",
+  "verus": "Verus\n  Version: 0.2026.12.20.7c69201\n  Profile: release\n  Platform: macos_aarch64\n  Toolchain: 1.100.1-aarch64-apple-darwin (overridden by environment variable RUSTUP_TOOLCHAIN)",
+  "results": [
+    {
+      "file": "expect-fail/ch02_caller_no_requires.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.34,
+      "summary": "verification results:: 1 verified, 1 errors",
+      "first_error": "error: precondition not satisfied"
+    },
+    {
+      "file": "expect-fail/ch02_divide_no_requires.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.34,
+      "summary": "verification results:: 0 verified, 1 errors",
+      "first_error": "error: possible division by zero"
+    },
+    {
+      "file": "expect-fail/ch07_abs_wrong_contract.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.34,
+      "summary": "verification results:: 0 verified, 1 errors",
+      "first_error": "error: postcondition not satisfied"
+    },
+    {
+      "file": "expect-fail/ch07_shipping_off_by_one.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.35,
+      "summary": "verification results:: 0 verified, 1 errors",
+      "first_error": "error: postcondition not satisfied"
+    },
+    {
+      "file": "expect-fail/ch07_sum_wrong_invariant.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.37,
+      "summary": "verification results:: 1 verified, 2 errors",
+      "first_error": "error: invariant not satisfied at end of loop body"
+    },
+    {
+      "file": "expect-fail/ch13_vacuity_probe.rs",
+      "expect": "fail",
+      "got": "fail",
+      "ok": true,
+      "seconds": 0.34,
+      "summary": "verification results:: 0 verified, 1 errors",
+      "first_error": "error: assertion failed"
+    },
+    {
+      "file": "verus/ch02_divide.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.38,
+      "summary": "verification results:: 3 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch07_first_proof.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.41,
+      "summary": "verification results:: 5 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch08_transfer.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.4,
+      "summary": "verification results:: 2 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch09_login.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.41,
+      "summary": "verification results:: 3 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch10_order_state.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.4,
+      "summary": "verification results:: 3 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch11_stock.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.4,
+      "summary": "verification results:: 4 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch12_sandbox.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.45,
+      "summary": "verification results:: 7 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch13_contradiction.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.37,
+      "summary": "verification results:: 1 verified, 0 errors",
+      "first_error": ""
+    },
+    {
+      "file": "verus/ch14_weak_specs.rs",
+      "expect": "pass",
+      "got": "pass",
+      "ok": true,
+      "seconds": 0.38,
+      "summary": "verification results:: 3 verified, 0 errors",
+      "first_error": ""
+    }
+  ],
+  "all_ok": true
+}

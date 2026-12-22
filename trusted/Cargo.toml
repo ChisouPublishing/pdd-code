@@ -1,0 +1,11 @@
+[package]
+name = "pdd-trusted"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Trusted adapters (clock, password, file system, lock) for the book's Verus kernels, and the tests that back them (label: Tested)."
+license = "MIT"
+
+[dependencies]
+
+[dev-dependencies]

@@ -1,0 +1,83 @@
+=== expect-fail/ch02_caller_no_requires.rs
+error: precondition not satisfied
+  --> expect-fail/ch02_caller_no_requires.rs:22:5
+   |
+10 |         b != 0,
+   |         ------ failed precondition
+...
+22 |     divide(total_cents, items)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 1 verified, 1 errors
+error: aborting due to 1 previous error
+
+=== expect-fail/ch02_divide_no_requires.rs
+error: possible division by zero
+  --> expect-fail/ch02_divide_no_requires.rs:12:5
+   |
+12 |     a / b
+   |     ^^^^^
+
+verification results:: 0 verified, 1 errors
+error: aborting due to 1 previous error
+
+=== expect-fail/ch07_abs_wrong_contract.rs
+error: postcondition not satisfied
+  --> expect-fail/ch07_abs_wrong_contract.rs:12:9
+   |
+12 |           r > 0,
+   |           ^^^^^ failed this postcondition
+13 |   {
+14 | /     if x < 0 {
+15 | |         -x
+16 | |     } else {
+17 | |         x
+18 | |     }
+   | |_____- at the end of the function body
+
+verification results:: 0 verified, 1 errors
+error: aborting due to 1 previous error
+
+=== expect-fail/ch07_shipping_off_by_one.rs
+error: postcondition not satisfied
+  --> expect-fail/ch07_shipping_off_by_one.rs:10:9
+   |
+10 |           subtotal_cents >= 5000 ==> fee == 0,
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+13 | /     if subtotal_cents > 5000 {
+14 | |         0
+15 | |     } else {
+16 | |         500
+17 | |     }
+   | |_____- at the end of the function body
+
+verification results:: 0 verified, 1 errors
+error: aborting due to 1 previous error
+
+=== expect-fail/ch07_sum_wrong_invariant.rs
+error: invariant not satisfied at end of loop body
+  --> expect-fail/ch07_sum_wrong_invariant.rs:31:13
+   |
+31 |             total == sum_spec(v@),       // wrong: only true at the end
+   |             ^^^^^^^^^^^^^^^^^^^^^
+
+error: invariant not satisfied before loop
+  --> expect-fail/ch07_sum_wrong_invariant.rs:31:13
+   |
+31 |             total == sum_spec(v@),       // wrong: only true at the end
+   |             ^^^^^^^^^^^^^^^^^^^^^
+
+verification results:: 1 verified, 2 errors
+error: aborting due to 2 previous errors
+
+=== expect-fail/ch13_vacuity_probe.rs
+error: assertion failed
+  --> expect-fail/ch13_vacuity_probe.rs:20:16
+   |
+20 |         assert(false);  // probe: must fail
+   |                ^^^^^ assertion failed
+
+verification results:: 0 verified, 1 errors
+error: aborting due to 1 previous error
+

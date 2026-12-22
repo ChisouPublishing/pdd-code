@@ -1,0 +1,20 @@
+{
+  "file": "verus/ch14_weak_specs.rs",
+  "note": "Weak specs: these mutants are EXPECTED to survive. A surviving mutant marks a clause that is missing or too weak. login_deny_all needs no mutant: the function itself is the wrong implementation, and it verifies.",
+  "mutants": [
+    {
+      "id": "W1",
+      "target": "shipping_fee_weak: ensures true",
+      "find": "    } else {\n        500\n    }",
+      "replace": "    } else {\n        123456\n    }",
+      "expect": "survives"
+    },
+    {
+      "id": "W3",
+      "target": "transfer_weak: deposit unspecified",
+      "find": "    (from_balance - amount, to_balance)",
+      "replace": "    (from_balance - amount, 0)",
+      "expect": "survives"
+    }
+  ]
+}

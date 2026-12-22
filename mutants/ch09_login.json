@@ -1,0 +1,47 @@
+{
+  "file": "verus/ch09_login.rs",
+  "mutants": [
+    {
+      "id": "M1",
+      "target": "(5) token bound to the checked account",
+      "find": "    Some(Token { account_id: account.id, issued_at: now })\n}",
+      "replace": "    Some(Token { account_id: now, issued_at: now })\n}",
+      "expect": "killed"
+    },
+    {
+      "id": "M2",
+      "target": "(2) right password always gets a token",
+      "find": "    if !verify_password(&account.password_hash, password) {\n        return None;\n    }",
+      "replace": "    if !verify_password(&account.password_hash, password) {\n        return None;\n    }\n    if now == 0 {\n        return None;\n    }",
+      "expect": "killed"
+    },
+    {
+      "id": "M3",
+      "target": "(3) never for a locked account",
+      "find": "    if account.locked {\n        return None;\n    }",
+      "replace": "",
+      "expect": "killed"
+    },
+    {
+      "id": "M4",
+      "target": "(1) only with the right password",
+      "find": "    if !verify_password(&account.password_hash, password) {\n        return None;\n    }",
+      "replace": "",
+      "expect": "killed"
+    },
+    {
+      "id": "M5",
+      "target": "can_delete: admin or owner only",
+      "find": "        Role::Member => caller == owner,",
+      "replace": "        Role::Member => true,",
+      "expect": "killed"
+    },
+    {
+      "id": "M6",
+      "target": "(4) never after expiry",
+      "find": "    if now >= account.expires_at {\n        return None;\n    }",
+      "replace": "",
+      "expect": "killed"
+    }
+  ]
+}

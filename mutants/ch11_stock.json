@@ -1,0 +1,7 @@
+{
+  "file": "verus/ch11_stock.rs",
+  "mutants": [
+    {"id": "M1", "target": "stock_inv: reserved <= capacity", "find": "    if n <= s.capacity - s.reserved {", "replace": "    if n <= s.capacity {", "expect": "killed"},
+    {"id": "M2", "target": "ring_slot: slot < cap", "find": "    if s >= cap {", "replace": "    if s > cap {", "expect": "killed"}
+  ]
+}

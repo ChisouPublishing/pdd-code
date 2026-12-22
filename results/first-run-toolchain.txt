@@ -1,0 +1,11 @@
+# 2026-12-22: first run of ./verus --version before the toolchain was installed (ANSI colors removed)
+verus: required rust toolchain 1.100.1-aarch64-apple-darwin not found
+run the following command (in a bash-compatible shell) to install the necessary toolchain:
+  rustup install 1.100.1-aarch64-apple-darwin
+
+# after `rustup install 1.100.1-aarch64-apple-darwin`:
+Verus
+  Version: 0.2026.12.20.7c69201
+  Profile: release
+  Platform: macos_aarch64
+  Toolchain: 1.100.1-aarch64-apple-darwin (overridden by environment variable RUSTUP_TOOLCHAIN)

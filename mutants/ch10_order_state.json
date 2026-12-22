@@ -1,0 +1,8 @@
+{
+  "file": "verus/ch10_order_state.rs",
+  "mutants": [
+    {"id": "M1", "target": "ship: Created → Shipped is illegal (skips payment)", "find": "    match o.state {\n        OrderState::Paid => {\n            o.state = OrderState::Shipped;", "replace": "    match o.state {\n        OrderState::Paid | OrderState::Created => {\n            o.state = OrderState::Shipped;", "expect": "killed"},
+    {"id": "M2", "target": "order_inv: shipped at most once", "find": "            o.ship_count = o.ship_count + 1;", "replace": "            o.ship_count = o.ship_count + 2;", "expect": "killed"},
+    {"id": "M3", "target": "cancel: Shipped → Cancelled is illegal", "find": "        OrderState::Created | OrderState::Paid => {\n            o.state = OrderState::Cancelled;", "replace": "        OrderState::Created | OrderState::Paid | OrderState::Shipped => {\n            o.state = OrderState::Cancelled;", "expect": "killed"}
+  ]
+}

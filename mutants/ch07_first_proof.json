@@ -1,0 +1,9 @@
+{
+  "file": "verus/ch07_first_proof.rs",
+  "mutants": [
+    {"id": "M1", "target": "shipping_fee: subtotal >= 5000 ==> fee == 0", "find": "if subtotal_cents >= 5000 {", "replace": "if subtotal_cents > 5000 {", "expect": "killed"},
+    {"id": "M2", "target": "shipping_fee: subtotal < 5000 ==> fee == 500", "find": "    } else {\n        500\n    }", "replace": "    } else {\n        499\n    }", "expect": "killed"},
+    {"id": "M3", "target": "abs: r >= 0", "find": "    if x < 0 {\n        -x", "replace": "    if x < 0 {\n        x", "expect": "killed"},
+    {"id": "M4", "target": "sum: total == sum_spec(v@)", "find": "        total = total + v[i] as u64;", "replace": "        total = total + v[i] as u64 / 2;", "expect": "killed"}
+  ]
+}

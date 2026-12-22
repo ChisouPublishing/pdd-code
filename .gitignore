@@ -1,0 +1,6 @@
+trusted/target/
+results/*.json
+!results/verify.json
+!results/mutants.json
+__pycache__/
+.DS_Store

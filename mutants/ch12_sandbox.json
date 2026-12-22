@@ -1,0 +1,8 @@
+{
+  "file": "verus/ch12_sandbox.rs",
+  "mutants": [
+    {"id": "M1", "target": "resolve: never above root", "find": "                if out.len() > root.len() {", "replace": "                if out.len() > 0 {", "expect": "killed"},
+    {"id": "M2", "target": "is_allowed: only listed commands", "find": "    false\n}\n// endregion: allowlist", "replace": "    true\n}\n// endregion: allowlist", "expect": "killed"},
+    {"id": "M3", "target": "may_switch_user: no path to uid 0", "find": "    current_uid == 0 || target_uid == current_uid", "replace": "    current_uid == 0 || target_uid == current_uid || target_uid == 0", "expect": "killed"}
+  ]
+}

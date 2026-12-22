@@ -1,0 +1,32 @@
+# VALIDATION — what was run / 実行の記録
+
+| Date | Check | Versions | Result |
+|---|---|---|---|
+| 2026-12-21 | `cd trusted && cargo test` | rustc stable (aarch64-apple-darwin) | 14 tests + 1 compile_fail doctest passed |
+| 2026-12-21 | `scripts/check_mirror.py` | Python 3 | 2/2 mirrors equal |
+| 2026-12-21 | `scripts/label_report.py` | Python 3 | report generated |
+| 2026-12-22 | `cd trusted && cargo test` (after adding region markers and mutant changes) | rustc stable | 14 tests + 1 compile_fail doctest passed; `check_mirror.py` 2/2 |
+| 2026-12-22 | `scripts/verify.py` | Verus 0.2026.12.20.7c69201, toolchain 1.100.1-aarch64-apple-darwin, macOS arm64 | **15/15 as expected**: 9 files in `verus/` pass (0.37–0.45 s each), 6 files in `expect-fail/` fail at the intended line (`ch02_caller_no_requires.rs` added later the same day) (`results/expect-fail-output.txt`) |
+| 2026-12-22 | `scripts/mutants.py --vacuity` | same | **52/52 as expected**: 24 mutants killed (16 reported at one clause, 8 at two; ch07 M4 and ch12 M1 are caught at a loop invariant or assertion inside the body; `failed_at` in `results/mutants.json`), 2 weak-spec mutants survive, vacuity probes: 24 killed, `verify_password` trusted, `impossible` (ch13) VACUOUS. Total 19.6 s, max 0.45 s per run |
+| 2026-12-22 | `scripts/check_all.sh` | same + rustc stable | ALL OK (26.0 s wall clock) |
+| — | `ci/pdd-verify.yml` on GitHub Actions | — | **not run yet** |
+
+## Fix needed on first run
+
+The first Verus run (2026-12-22) rejected `ch08_transfer.rs`, `ch10_order_state.rs`
+and `ch11_stock.rs` with "to dereference a mutable reference parameter in a
+postcondition, disambiguate by wrapping it in either `old` or `final`". This Verus
+release's new mutable-reference support requires `final(x)` for the value at
+function exit in `ensures` (see verus-lang/verus `source/docs/migration-mut-ref.md`).
+The postconditions now use `final(balances)`, `*final(state)`, `final(o)`, `final(s)`.
+
+## Where mutants fail
+
+Eight mutants are reported at two clauses (both are listed in `failed_at`):
+ch08 M1, M2, M3, M4; ch10 M3; ch11 M1; ch12 M1, M3. In each case one of the two
+is the targeted clause.
+
+Since 2026-12-22 the Verus files have passed `verify.py` and `mutants.py` with the
+versions above; LABELS.md marks them `verified`. Re-run `scripts/check_all.sh`
+after any change to `verus/`, `expect-fail/` or `mutants/`.
+2026-12-22 以降、Verus のファイルは上の版で verify.py・mutants.py を通った（LABELS.md は verified）。変更したら check_all.sh をやり直す。

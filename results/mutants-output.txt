@@ -1,0 +1,101 @@
+OK  verus/ch07_first_proof.rs        M1                     expect=killed   got=killed                         shipping_fee: subtotal >= 5000 ==> fee == 0
+      failed at: postcondition not satisfied @ subtotal_cents >= 5000 ==> fee == 0,
+OK  verus/ch07_first_proof.rs        M2                     expect=killed   got=killed                         shipping_fee: subtotal < 5000 ==> fee == 500
+      failed at: postcondition not satisfied @ subtotal_cents < 5000 ==> fee == 500,
+OK  verus/ch07_first_proof.rs        M3                     expect=killed   got=killed                         abs: r >= 0
+      failed at: postcondition not satisfied @ r >= 0,
+OK  verus/ch07_first_proof.rs        M4                     expect=killed   got=killed                         sum: total == sum_spec(v@)
+      failed at: invariant not satisfied at end of loop body @ total == sum_spec(v@.subrange(0, i as int)),
+OK  verus/ch08_transfer.rs           M1                     expect=killed   got=killed                         (2) withdrawn
+      failed at: postcondition not satisfied @ ok ==> final(balances)@[from as int] == old(balances)@[from as int] - amount, | postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int]
+OK  verus/ch08_transfer.rs           M2                     expect=killed   got=killed                         (3) deposited / (4) conservation
+      failed at: postcondition not satisfied @ ok ==> final(balances)@[to as int] == old(balances)@[to as int] + amount, | postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int]
+OK  verus/ch08_transfer.rs           M3                     expect=killed   got=killed                         (1) succeeds only when funded
+      failed at: postcondition not satisfied @ ok <==> (amount <= old(balances)@[from as int] | postcondition not satisfied @ ok ==> final(balances)@[from as int] == old(balances)@[from as int] - amount,
+OK  verus/ch08_transfer.rs           M4                     expect=killed   got=killed                         (6) refusal changes nothing
+      failed at: postcondition not satisfied @ final(balances)@[from as int] + final(balances)@[to as int] | postcondition not satisfied @ !ok ==> final(balances)@ == old(balances)@,
+OK  verus/ch08_transfer.rs           M5                     expect=killed   got=killed                         complete: Completed at most once
+      failed at: postcondition not satisfied @ changed <==> *old(state) == PaymentState::Pending,
+OK  verus/ch08_transfer.rs           M6                     expect=killed   got=killed                         (5) every other account is untouched
+      failed at: postcondition not satisfied @ forall|k: int|
+OK  verus/ch09_login.rs              M1                     expect=killed   got=killed                         (5) token bound to the checked account
+      failed at: postcondition not satisfied @ r is Some ==> r == Some(Token { account_id: account.id, issued_at: now }),
+OK  verus/ch09_login.rs              M2                     expect=killed   got=killed                         (2) right password always gets a token
+      failed at: postcondition not satisfied @ may_log_in(account, password@, now) ==> r is Some,
+OK  verus/ch09_login.rs              M3                     expect=killed   got=killed                         (3) never for a locked account
+      failed at: postcondition not satisfied @ account.locked ==> r is None,
+OK  verus/ch09_login.rs              M4                     expect=killed   got=killed                         (1) only with the right password
+      failed at: postcondition not satisfied @ r is Some ==> password_matches(account.password_hash@, password@),
+OK  verus/ch09_login.rs              M5                     expect=killed   got=killed                         can_delete: admin or owner only
+      failed at: postcondition not satisfied @ ok <==> (role == Role::Admin || caller == owner),
+OK  verus/ch09_login.rs              M6                     expect=killed   got=killed                         (4) never after expiry
+      failed at: postcondition not satisfied @ now >= account.expires_at ==> r is None,
+OK  verus/ch10_order_state.rs        M1                     expect=killed   got=killed                         ship: Created → Shipped is illegal (skips payment)
+      failed at: postcondition not satisfied @ ok <==> can_transition(old(o).state, OrderState::Shipped),
+OK  verus/ch10_order_state.rs        M2                     expect=killed   got=killed                         order_inv: shipped at most once
+      failed at: postcondition not satisfied @ order_inv(*final(o)),
+OK  verus/ch10_order_state.rs        M3                     expect=killed   got=killed                         cancel: Shipped → Cancelled is illegal
+      failed at: postcondition not satisfied @ order_inv(*final(o)), | postcondition not satisfied @ ok <==> can_transition(old(o).state, OrderState::Cancelled),
+OK  verus/ch11_stock.rs              M1                     expect=killed   got=killed                         stock_inv: reserved <= capacity
+      failed at: postcondition not satisfied @ stock_inv(*final(s)), | possible arithmetic underflow/overflow @ s.reserved = s.reserved + n;
+OK  verus/ch11_stock.rs              M2                     expect=killed   got=killed                         ring_slot: slot < cap
+      failed at: postcondition not satisfied @ slot < cap,
+OK  verus/ch12_sandbox.rs            M1                     expect=killed   got=killed                         resolve: never above root
+      failed at: invariant not satisfied at end of loop body @ out@.len() >= root@.len(), | assertion failed @ assert(out@.subrange(0, root@.len() as int) =~= root@);
+OK  verus/ch12_sandbox.rs            M2                     expect=killed   got=killed                         is_allowed: only listed commands
+      failed at: postcondition not satisfied @ ok <==> allow@.contains(cmd),
+OK  verus/ch12_sandbox.rs            M3                     expect=killed   got=killed                         may_switch_user: no path to uid 0
+      failed at: postcondition not satisfied @ current_uid != 0 && target_uid == 0 ==> !ok, | postcondition not satisfied @ ok ==> target_uid == current_uid || current_uid == 0,
+OK  verus/ch14_weak_specs.rs         W1                     expect=survives got=survives                       shipping_fee_weak: ensures true
+OK  verus/ch14_weak_specs.rs         W3                     expect=survives got=survives                       transfer_weak: deposit unspecified
+OK  verus/ch02_divide.rs             V:divide               expect=killed   got=killed                         divide: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch02_divide.rs             V:price_per_item       expect=killed   got=killed                         price_per_item: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch02_divide.rs             V:per_item             expect=killed   got=killed                         per_item: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch07_first_proof.rs        V:abs                  expect=killed   got=killed                         abs: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch07_first_proof.rs        V:shipping_fee         expect=killed   got=killed                         shipping_fee: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch07_first_proof.rs        V:sum                  expect=killed   got=killed                         sum: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch08_transfer.rs           V:transfer             expect=killed   got=killed                         transfer: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch08_transfer.rs           V:complete             expect=killed   got=killed                         complete: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch09_login.rs              V:verify_password      expect=killed   got=trusted (body not checked)     verify_password: preconditions satisfiable
+OK  verus/ch09_login.rs              V:login                expect=killed   got=killed                         login: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch09_login.rs              V:can_delete           expect=killed   got=killed                         can_delete: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch09_login.rs              V:read_profile         expect=killed   got=killed                         read_profile: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch10_order_state.rs        V:ship                 expect=killed   got=killed                         ship: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch10_order_state.rs        V:pay                  expect=killed   got=killed                         pay: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch10_order_state.rs        V:cancel               expect=killed   got=killed                         cancel: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch11_stock.rs              V:reserve              expect=killed   got=killed                         reserve: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch11_stock.rs              V:release              expect=killed   got=killed                         release: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch11_stock.rs              V:get_checked          expect=killed   got=killed                         get_checked: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch11_stock.rs              V:ring_slot            expect=killed   got=killed                         ring_slot: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch12_sandbox.rs            V:resolve              expect=killed   got=killed                         resolve: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch12_sandbox.rs            V:is_allowed           expect=killed   got=killed                         is_allowed: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch12_sandbox.rs            V:may_switch_user      expect=killed   got=killed                         may_switch_user: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch13_contradiction.rs      V:impossible           expect=killed   got=VACUOUS (preconditions contradict) impossible: preconditions satisfiable
+OK  verus/ch14_weak_specs.rs         V:shipping_fee_weak    expect=killed   got=killed                         shipping_fee_weak: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch14_weak_specs.rs         V:login_deny_all       expect=killed   got=killed                         login_deny_all: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+OK  verus/ch14_weak_specs.rs         V:transfer_weak        expect=killed   got=killed                         transfer_weak: preconditions satisfiable
+      failed at: assertion failed @ proof { assert(false); }
+ALL OK
