@@ -1,0 +1,9 @@
+Answer to your question: yes. An order of exactly $50.00 ships free. The README is right and the code is wrong. This matches my intent.
+
+Please finish the planning step:
+1. Record the answer in the plan.
+2. For the code links, use permalinks into the public repository that will host this crate. The commit aa3612275c104bd751f1553a38a360c1e0e25759 of https://github.com/ChisouPublishing/pdd-code holds these exact files under pdd-kit-run/shipping/ (for example pdd-kit-run/shipping/src/lib.rs). It is committed locally and will be pushed later, so don't try to open the links. Say in the research that they open only after the push.
+3. RUSTUP_HOME and RUSTUP_TOOLCHAIN are now set in this session's environment to the kit's own Rust, so `pdd-kit tool verus mutate` and `trust` find it. Rerun the contract checks with the kit's own tools, including the refuted twins, the full spec mutation run and `spec-quality`. Scratch copies may go in target/pdd-scratch/ in this crate. Commit Cargo.lock too.
+4. I withdraw the limit on other vendors' models: this code is public example code. I will start the two independent reviewers myself, in separate sessions on two model families other than yours, and give you their reports. Stop when the plan is ready for them. Don't start any other agent yourself.
+
+Still in force: don't change the body of `shipping_fee` yet, don't edit README.md or the existing tests, don't push.

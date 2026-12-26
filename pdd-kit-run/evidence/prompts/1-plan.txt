@@ -1,0 +1,7 @@
+Use PDD Kit to plan formal verification of `shipping_fee` in this crate. Follow the pdd-plan skill: settle the intent, write the contract and SPOTs on the code, check them, and write the plan and research files.
+
+Limits for this session:
+- Do not send any code to other vendors' models. If the independent review can't be done without that, say it was not done.
+- Do not change the body of `shipping_fee` yet. If the checker rejects it, report the output.
+- Do not edit README.md or the existing tests.
+- Commits are fine. Do not push.

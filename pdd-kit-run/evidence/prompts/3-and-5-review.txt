@@ -1,0 +1,16 @@
+You are one of two independent reviewers of a formal specification, in the plan stage of PDD Kit. You did not write it. The other reviewer uses a different model family, and you can't see their report.
+
+Intent, in the owner's words: "Free shipping on orders of $50.00 or more. Otherwise shipping costs $5.00." The owner confirmed that an order of exactly $50.00 ships free. Amounts are integer cents.
+
+In this directory, read README.md, src/lib.rs, tests/, plans/shipping_fee.md and research/shipping_fee.md. The body of `shipping_fee` is deliberately not fixed yet: it is planning, so the function failing its contract is expected and is not a finding.
+
+Judge the contract (the `ensures` clauses), its tests (`pdd_spot`) and its deliberately false twins (`pdd_refute`):
+- Does the contract say what the code must do, for every input, and strongly enough that a wrong answer can't pass?
+- Could it be satisfied vacuously, or do its clauses contradict each other?
+- Does the plan specify the entrypoint itself and cover its own body, and state every assumption?
+- Is anything in the plan or research false, unsupported, or out of scope?
+Trace one success and the boundary case through the diagram and the contract.
+
+Run the checker yourself, for example: `pdd-kit tool verus report --crate .`, `cargo test --no-fail-fast`, `pdd-kit tool verus trust --crate .`. RUSTUP_HOME and RUSTUP_TOOLCHAIN are already set for it. This directory is a scratch copy: write experiments only in the folder named by the PDD_WORK environment variable (copy the crate there; the trust command cannot run on a copy inside target/), and don't change the files under review. Don't use the network and don't start other agents.
+
+Report in under 500 words: each command you ran with its exit code and the decisive output lines, then your findings with evidence. Report only defects that matter to the contract, the tests or the truth of the plan; list style remarks separately as optional. End with exactly one line: `VERDICT: APPROVE` or `VERDICT: CHANGES NEEDED`.

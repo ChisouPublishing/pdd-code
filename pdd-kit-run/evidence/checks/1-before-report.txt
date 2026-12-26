@@ -1,0 +1,38 @@
+$ pdd-kit tool verus report --crate .
+$ cargo verus verify --fwd-verus-args-to roots -- --output-json --time-expanded   (in <work>/before, after cargo clean -p for each package)
+exit 101
+result 1: success=false verified=0 errors=1 whole-crate=true vir-error=false
+  FAILED   shipping::shipping_fee
+--- stderr, last lines ---
+   Compiling proc-macro2 v1.0.109
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling verus_prettyplease v0.0.0-2026-11-01-0251
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling convert_case v0.4.0
+   Compiling vstd v0.0.0-2026-11-29-0413
+    Checking verus_builtin v0.0.0-2026-11-22-0344
+   Compiling indexmap v2.15.0
+   Compiling verus_syn v0.0.0-2026-11-01-0251
+   Compiling syn v2.0.119
+   Compiling synstructure v0.13.2
+   Compiling verus_state_machines_macros v0.0.0-2026-11-29-0413
+   Compiling verus_builtin_macros v0.0.0-2026-11-22-0344
+    Checking shipping v0.1.0 (<work>/before)
+error: postcondition not satisfied
+  --> src/lib.rs:14:9
+   |
+14 |           subtotal_cents >= 5000 ==> fee_cents == 0,
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ failed this postcondition
+...
+18 | /     if subtotal_cents > 5000 {
+19 | |         0
+20 | |     } else {
+21 | |         500
+22 | |     }
+   | |_____- at the end of the function body
+
+error: could not compile `shipping` (lib) due to 1 previous error
+
+exit 0

@@ -19,6 +19,7 @@ guardrails) — is built up chapter by chapter.
 | `trusted/` | Plain-Rust adapters Verus cannot see (clock, password, file system, lock) and the tests that back them. | Trusted + Tested |
 | `scripts/` | `verify.py`, `mutants.py` (incl. vacuity probe), `check_mirror.py`, `label_report.py`, `check_all.sh` | |
 | `ci/pdd-verify.yml` | GitHub Actions template (Chapter 16); this repository runs a copy in `.github/workflows/` | |
+| `pdd-kit-run/` | A real PDD Kit 0.0.18 run, with prompts, replies and tool output (Chapter 17) | |
 | `LABELS.md` | Four-label ledger: Proven / Tested / Trusted / Not applicable | |
 | `specs/001-checkout-core/` | The feature written in Spec Kit's layout (hand-written) | |
 | `plans/`, `research/` | Intent artifact in the spirit of PDD Kit's `plans/__plan__.md` (hand-written) | |
@@ -46,6 +47,7 @@ tool output.
 | 13 | `verus/ch13_contradiction.rs`, `expect-fail/ch13_vacuity_probe.rs` |
 | 14 | `scripts/mutants.py`, `mutants/*.json` |
 | 16 | `ci/pdd-verify.yml`, `scripts/label_report.py` |
+| 17 | `pdd-kit-run/` |
 
 ## Requirements
 

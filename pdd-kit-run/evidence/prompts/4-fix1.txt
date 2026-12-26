@@ -1,0 +1,59 @@
+Here are the two independent review reports, round 1. Reviewer A approved. Reviewer B asked for changes. Record the round, check each finding against the files, fix what is right in the plan or research, and say what you reject and why. Keep the contract and tests unless a finding is about them. Rerun the plan check, commit, and stop: I will start round 2 with both reviewers. Keep the status draft.
+
+===== Reviewer A (DeepSeek V4 Pro, through OpenCode) =====
+## Commands run (in `$PDD_WORK/crate`, a copy of the crate under review)
+
+| Command | Exit | Decisive output |
+|---|---|---|
+| `pdd-kit tool verus report --crate .` | 0 (ran; reports failure) | `verified=0 errors=1` · `postcondition not satisfied` at `src/lib.rs:14` · `FAILED shipping::shipping_fee` |
+| `pdd-kit tool verus trust --crate .` | 1 | `SPOTS FAIL … the crate doesn't verify` · `trust account: 15 problem(s)` |
+| `cargo test --no-fail-fast` | 101 | `spot_exactly_fifty_dollars_is_free … FAILED`; 2 existing + 4 spots pass |
+| `pdd-kit tool verus trust --crate .` (fixed copy, `>`→`>=`) | 0 | 5 spots `Exec`, both refutes `refuted … as it must`, `0 trusted`, `trust account: justified` |
+
+The failed `postcondition` at line 14 is the expected planning-state body defect (`>` vs `>=`), not a finding.
+
+## Findings
+
+**Contract is correct, total, and strong.** The two `ensures` clauses — `>= 5000 ==> fee==0` and `< 5000 ==> fee==500` — have mutually exclusive, jointly exhaustive antecedents over `u64`, so they pin exactly one fee per input. No precondition, so it can't be satisfied vacuously; the antecedents can't overlap, so the clauses can't contradict. The boundary (5000 → free) matches the owner's stated intent and the confirmed "$50.00 ships free." A wrong answer cannot pass: the `>` body is rejected with `postcondition not satisfied`, and in the fixed copy the contract admits nothing on trust.
+
+**Tests are sound and sufficient.** The 5 spots exercise 0, 4999, 5000, 5001, and `u64::MAX` — both sides of the boundary plus the two extremes, so no `>=`/`>` confusion can survive. The 2 `pdd_refute` twins assert the wrong boundary answers (fee 500 at 5000; fee 0 at 4999) and are both refused. In the fixed copy, Verus proves all 5 spots from the contract alone and rejects both refutes — confirming the tests derive from the contract, not the body.
+
+**Plan specifies the entrypoint and covers its body.** It names `shipping_fee`, scopes "the body of `shipping_fee`", and states every assumption: no precondition (`u64`), returns a fee and changes nothing else, no failure case, no security guarantee, body unproven, calls no outside code. The diagram traces a success (5001 → free) and the boundary (5000 → free) correctly; its caption accurately flags that today's code returns 500 at exactly 5000.
+
+**Plan/research is accurate.** Every reported result I reproduced matches. Git history confirms the research claim: `subtotal_cents > 5000` is present in the first commit `48f8aa5` and unchanged since.
+
+## Defects
+None that matter to the contract, tests, or truth of the plan.
+
+## Style (optional)
+- The plan's code links point to GitHub commit `aa361227…`, absent from this local repo and unverifiable offline; the research discloses this itself.
+- Glossary says avoid "SPOT", yet one scenario says "SPOT"; cosmetic only.
+
+VERDICT: APPROVE
+
+===== Reviewer B (OpenAI model, through Codex CLI) =====
+### Checks
+
+I ran the checks offline on copies in `PDD_WORK`. The fixed copy changed only `>` to `>=`. PDD Kit used its default verifier cache outside `PDD_WORK`. The review files were untouched.
+
+| Command | Exit | Decisive output |
+|---|---:|---|
+| `pdd-kit tool verus report --crate .` and `pdd-kit tool verus trust --crate .` with default Node | 1 each | Node 24.0.1 failed PDD Kit’s TypeScript/module-hooks check. |
+| `cargo test --offline --no-fail-fast` | 101 | Six passed. Only `spot_exactly_fifty_dollars_is_free` failed. |
+| `node --version` with Homebrew Node | 0 | `v26.8.1` |
+| `pdd-kit tool verus report --crate .` with Homebrew Node | 0 | Verifier subprocess exited 101. `verified=0 errors=1`, `postcondition not satisfied` at `src/lib.rs:14`. |
+| `pdd-kit tool verus trust --crate .` with Homebrew Node | 1 | `NOT VERIFIED`, `SPOTS FAIL`, and `NOT REFUTED`. The library postcondition failure blocked verification of the tests. |
+| `pdd-kit tool verus trust --help` | 0 | Exit 0 requires a justified trust account. |
+| `pdd-kit tool verus trust --crate .` on the fixed copy | 0 | Five spots verified, both twins `refuted`, no assumptions, `trust account: justified`. |
+
+File reads, scratch-copy setup, and Git history checks succeeded. The history diff confirmed the original comparison. `git cat-file -t` exited 128 for the plan’s linked commit, which is absent locally. An initial `ls` confirmed there was no `target/` directory (exit 1). A process-list diagnostic was denied.
+
+### Findings
+
+The contract covers every `u64` with no precondition. Exactly one guard holds for each input and forces one fee. The clauses therefore neither contradict each other nor leave any input vacuously unconstrained. The plan specifies the public entrypoint and its full body, states the input domain and units, and needs no application assumptions. The five spots exercise both branches and both domain endpoints. The two gated twins assert the opposite fee at 4999 and 5000.
+
+**Trace.** At 4999 the diagram takes “no” and the second clause forces 500 cents. At 5000 it takes “yes” and the first clause forces zero. The draft body returns 500 there, as the plan records.
+
+**Research corrections.** Line 16 overstates what the two spot tests establish. They check 5001 and `u64::MAX`; the universal postcondition establishes free shipping at every intervening subtotal. Line 10 should specify that there is no production caller in the crate, since both integration test files call `shipping_fee`. The repository-wide claim about issues is unsupported by the local evidence. The linked commit and the reported stub and mutation runs were not independently verified.
+
+VERDICT: CHANGES NEEDED

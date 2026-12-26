@@ -1,0 +1,38 @@
+$ pdd-kit tool verus trust --crate .
+note: <work>/after/.github/pdd-kit/trust-gate.mjs, the trust gate the backend's CI step runs, doesn't exist: write it with `pdd-kit tool verus trust-gate` and commit it.
+$ cargo verus verify --target-dir ~/.pdd-kit/verus/targets/fb85d7bbf8f305be2f837a8636b0938146b8e2377cdcda68c0516a3ab92ccd4b --fwd-verus-args-to roots -p shipping --lib -- --output-json --log vir --log impl-names --log-dir /var/folders/c9/6fw2t0bs44d3sbyy_mvw5x8w0000gn/T/pdd-kit-verus-vir-fFDImA   (in <work>/after)
+exit 0
+--- 1 function(s) Verus checked or trusts in shipping (a function marked #[verifier::external], or outside verus!, is not in the log; a verified crate it depends on is audited on its own)
+src/lib.rs:11 Exec shipping::shipping_fee
+--- 0 trusted or assumed item(s)
+none
+$ cargo rustc -p shipping --lib -- -Zunpretty=expanded, and cargo verus verify -p shipping --lib -- -Zunpretty=expanded: the same items, ghost code, the spec module and its uses aside
+$ cargo verus verify --target-dir ~/.pdd-kit/verus/targets/fb85d7bbf8f305be2f837a8636b0938146b8e2377cdcda68c0516a3ab92ccd4b --fwd-verus-args-to roots -p shipping --lib --profile test -- --output-json --log vir --log impl-names --log-dir /var/folders/c9/6fw2t0bs44d3sbyy_mvw5x8w0000gn/T/pdd-kit-verus-vir-n6e89I   (in <work>/after)
+exit 0
+--- 1 function(s) Verus checked or trusts in shipping (a function marked #[verifier::external], or outside verus!, is not in the log; a verified crate it depends on is audited on its own)
+src/lib.rs:11 Exec shipping::shipping_fee
+--- 1 trusted or assumed item(s)
+ignored    external  shipping::main  (no source location)  Verus ignores the function, which is declared outside verus! or marked external, and verified code can't call it without a contract
+$ cargo verus verify --target-dir ~/.pdd-kit/verus/targets/fb85d7bbf8f305be2f837a8636b0938146b8e2377cdcda68c0516a3ab92ccd4b --fwd-verus-args-to roots -p shipping --test shipping -- --output-json --log vir --log impl-names --log-dir /var/folders/c9/6fw2t0bs44d3sbyy_mvw5x8w0000gn/T/pdd-kit-verus-vir-PF7yCf   (in <work>/after)
+exit 0
+--- 0 function(s) Verus checked or trusts in shipping (a function marked #[verifier::external], or outside verus!, is not in the log; a verified crate it depends on is audited on its own)
+--- 3 trusted or assumed item(s)
+ignored    external  shipping::just_below_the_threshold_pays  (no source location)  Verus ignores the function, which is declared outside verus! or marked external, and verified code can't call it without a contract
+ignored    external  shipping::just_above_the_threshold_is_free  (no source location)  Verus ignores the function, which is declared outside verus! or marked external, and verified code can't call it without a contract
+ignored    external  shipping::main  (no source location)  Verus ignores the function, which is declared outside verus! or marked external, and verified code can't call it without a contract
+$ cargo verus verify --target-dir ~/.pdd-kit/verus/targets/fb85d7bbf8f305be2f837a8636b0938146b8e2377cdcda68c0516a3ab92ccd4b --fwd-verus-args-to roots -p shipping --test shipping_spots -- --output-json --log vir --log impl-names --log-dir /var/folders/c9/6fw2t0bs44d3sbyy_mvw5x8w0000gn/T/pdd-kit-verus-vir-UyjQsD   (in <work>/after)
+exit 0
+--- 5 function(s) Verus checked or trusts in shipping_spots (a function marked #[verifier::external], or outside verus!, is not in the log; a verified crate it depends on is audited on its own)
+tests/shipping_spots.rs:14 Exec shipping_spots::spots::spot_exactly_fifty_dollars_is_free
+tests/shipping_spots.rs:21 Exec shipping_spots::spots::spot_one_cent_over_is_free
+tests/shipping_spots.rs:28 Exec shipping_spots::spots::spot_largest_subtotal_is_free
+tests/shipping_spots.rs:35 Exec shipping_spots::spots::spot_one_cent_under_pays
+tests/shipping_spots.rs:42 Exec shipping_spots::spots::spot_zero_subtotal_pays
+--- 1 trusted or assumed item(s)
+ignored    external  shipping_spots::main  (no source location)  Verus ignores the function, which is declared outside verus! or marked external, and verified code can't call it without a contract
+refuted    exactly_fifty_dollars_pays  (Verus rejects it, as it must)
+refuted    one_cent_under_is_free  (Verus rejects it, as it must)
+--- 4 item(s) Verus ignores, which verified code can't call without a contract and so need no TRUSTED comment
+--- every assumption and where its reason is written
+trust account: justified
+exit 0

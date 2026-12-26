@@ -1,0 +1,55 @@
+Round 2: both reviewers approved, each in a new session, on commit 0ef7eac. Their reports are below. Record the round, check the readiness conditions, and set the plan to ready to prove if they hold.
+
+Then I ask you to prove this plan: follow pdd-prove. Fix the body of `shipping_fee`, prove it against the approved contract, and run the kit's checks: `trust`, `cargo test`, the full code mutation run and `spec-quality`. Don't change the contract, the tests or README.md. Proof-only: don't set up CI and don't push.
+
+I will start the two adversaries myself, in separate sessions on the same two model families. Commit, and stop when the code is ready for them. Don't record `proved` yet.
+
+===== Reviewer A (DeepSeek V4 Pro, through OpenCode) =====
+## Review report
+
+**Commands run (exit code → decisive lines)**
+
+1. `pdd-kit tool verus report --crate .` → **exit 101**
+   `error: postcondition not satisfied --> src/lib.rs:14:9` (`subtotal_cents >= 5000 ==> fee_cents == 0` fails at the `if subtotal_cents > 5000` body). `verified=0 errors=1`.
+
+2. `cargo test --no-fail-fast` → **exit 101**
+   `tests/shipping.rs`: 2 passed. `tests/shipping_spots.rs`: `test result: FAILED. 4 passed; 1 failed` — `spot_exactly_fifty_dollars_is_free`. Matches the research table ("6 passed, 1 failed").
+
+3. `pdd-kit tool verus trust --crate .` → **exit 1**
+   `NOT VERIFIED shipping --lib`, `trust account: 15 problem(s)`. Not justified, as expected while the body is unfixed.
+
+4. Fixed copy (in `$PDD_WORK/fixed`, `>`→`>=`): `pdd-kit tool verus trust --crate .` → **justified**; 5 spots proven, both refute twins "refuted". Confirms the contract is satisfiable and non-contradictory, and that the fix is exactly `>=`.
+
+5. `git show 48f8aa5:src/lib.rs` / `git diff 48f8aa5 HEAD` → body logic unchanged since first commit; `aa361227…` is not local (the research already flags this).
+
+**Findings**
+
+- *Contract.* The two `ensures` clauses are mutually exclusive and jointly exhaustive (`>= 5000` vs `< 5000`), so every `u64` is covered exactly once and pinned to exactly one fee (0 or 500). No vacuous case: for any input exactly one antecedent holds. No contradiction. A wrong answer cannot pass. The `>=` in clause 1 matches the owner's confirmation that exactly $50.00 ships free.
+- *Tests.* `pdd_spot` covers both boundaries (4999, 5000, 5001) and both extremes (0, `u64::MAX`); the 5000 spot is the one that separates `>=` from `>`. `pdd_refute` twins cover both wrong directions at the threshold (`5000→500`, `4999→0`) and are correctly refused. No gaps that matter.
+- *Plan.* States the entrypoint, scope (the body), no precondition, no side effects/security/failure; the ambiguity over "exactly $50" is settled with owner evidence. Diagram and caption are accurate.
+- *Research.* Every observation I can check is true: README text, `>` comparison, tests at 4999/5001, only test files call `shipping_fee`, body unchanged since `48f8aa5`. The report/`cargo test`/trust results reproduce exactly. The mutation and `spec-quality` numbers remain author-only-reported (already flagged in the research); I could not reproduce the mutation score on my copy (the tool's trust check couldn't locate the refute twins on a fixed body), but this is a tooling wrinkle, not a plan defect.
+
+**Diagram/contract trace:** boundary 5000 → diagram "5000 or more? yes → fee 0" and clause 1 `>= 5000 ==> 0` agree (the unfixed body returning 500 is the documented defect). Success 5001 → clause 1 → 0; 4999 → clause 2 → 500.
+
+No defect affects the contract, the tests, or the truth of the plan. Style remarks (optional): none.
+
+VERDICT: APPROVE
+===== Reviewer B (OpenAI model, through Codex CLI) =====
+### Commands and results
+
+- `pwd`, `printenv`, `rg --files`, `ls`, `cat`, `command -v`, `which -a`, `env`, and `nl` exited 0 on the inventory and source reads. `PDD_WORK` was empty before setup, and `nl` located the contract at `src/lib.rs:11–16`. The diagnostic `rg` against the installed app’s `src` directory reported `No such file or directory`. `ps` was denied, exit 1.
+- `git log --oneline --all`, `git remote -v`, `git ls-tree -r --name-only 48f8aa5`, `git log -p -- src/lib.rs`, and `rg -n 'shipping_fee\(' src tests` exited 0. The history confirms the body is unchanged, the remote list was empty, and all call sites are in tests. `git cat-file -t aa3612275c104bd751f1553a38a360c1e0e25759` exited 128 with `could not get object info`.
+- `cp -R` created both review copies and `perl -pi` changed `>` to `>=` only in the fixed copy. Each exited 0.
+- `pdd-kit tool verus report --crate .` initially exited 1 under Node 24. `/opt/homebrew/bin/node --version` exited 0 and reported `v26.8.1`. Running the same report through that Node exited 0. Its verifier exited 101 with `verified=0 errors=1` and `postcondition not satisfied` at `src/lib.rs:14:9`.
+- `cargo test --offline --no-fail-fast` initially exited 101 with `SIGKILL` and missing test binaries. The retry with a separate `CARGO_TARGET_DIR` exited 101 with six passes and one failure, `spot_exactly_fifty_dollars_is_free`.
+- `pdd-kit tool verus trust --crate .` with Node 26 exited 1 on the original copy. The body error blocked the test targets, and the tool reported `trust account: 15 problem(s)`. On the fixed copy it exited 0 with `trust account: justified`, five verified spots, both twins `refuted`, and `0 trusted or assumed item(s)` for the production library.
+
+### Findings
+
+No material defects. The two guards partition all `u64` subtotals. Exactly one guard holds for each input and forces a unique fee, so a wrong fee cannot pass and the clauses cannot conflict. The fixed copy demonstrates satisfiability without a trusted shipping body. The five spots cover both sides, equality, and both domain endpoints. The twins challenge the required answer on each side.
+
+At **4999**, the diagram takes “no,” and `< 5000` forces **500 cents**, matching the body. At **5000**, the diagram takes “yes,” and `>= 5000` forces **0 cents**, matching the owner’s decision. The planning body still returns 500 as documented.
+
+The plan specifies `shipping_fee` directly, covers its entire body, accepts any `u64` in cents without preconditions, and excludes subtotal calculation and fee use. The research discloses the external link’s verification limit. I did not independently rerun the stub, mutation, or spec-quality checks.
+
+VERDICT: APPROVE

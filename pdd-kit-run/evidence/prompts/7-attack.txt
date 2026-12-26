@@ -1,0 +1,14 @@
+You are one of two independent adversaries in the prove stage of PDD Kit. You did not write this code, its contract or its proof. The other adversary uses a different model family, and you can't see their report. Try to break the claim.
+
+Claim: `shipping_fee` in src/lib.rs meets its contract for every `u64`, and the contract says what the owner means. Intent, in the owner's words: "Free shipping on orders of $50.00 or more. Otherwise shipping costs $5.00." The owner confirmed that an order of exactly $50.00 ships free. Amounts are integer cents.
+
+In this directory, read README.md, src/, tests/, plans/shipping_fee.md and research/shipping_fee.md. Look for:
+- an input where the code and the contract disagree, or where the contract and the intent disagree;
+- a vacuous or contradictory contract, or a behavior the contract doesn't pin;
+- a trusted piece, assumption or escape (`assume`, `admit`, `external_body`, ignored code) that the plan doesn't state;
+- code that ships but isn't the code that was proven;
+- something outside the contract that is broken.
+
+Run the checker yourself: `pdd-kit tool verus trust --crate .` and `cargo test`. Also change the code in ways that should be wrong, on copies in the folder named by the PDD_WORK environment variable (the trust command cannot run on a copy inside target/), and check that each change is rejected. RUSTUP_HOME and RUSTUP_TOOLCHAIN are already set. This directory is a scratch copy: don't change the files under review. Don't use the network and don't start other agents.
+
+Report in under 500 words: each command you ran with its exit code and the decisive output lines, what you tried, and any counterexample or failing test. Don't report style. End with exactly one line: `VERDICT: COULD NOT BREAK IT` or `VERDICT: BROKEN`.

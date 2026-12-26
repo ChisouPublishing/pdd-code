@@ -1,0 +1,54 @@
+Attack round 1: neither adversary broke it, each in a new session, both on commit 7fefdf9. Reports below. Adversary A is DeepSeek V4.1 Flash (free tier, high effort) through OpenCode; it replaced a DeepSeek V4 Pro run that I stopped partway to save cost, before it gave a verdict. Adversary B is OpenAI gpt-6.2-sol through Codex CLI.
+
+Finish pdd-prove:
+1. Point the plan's code links at commit dda1f68e6749798fcfc4af310a9b6ac10df8182d of https://github.com/ChisouPublishing/pdd-code, which holds the fixed files under pdd-kit-run/shipping/. As before, it is local and will be pushed later.
+2. Record the round and both verdicts in the research.
+3. Make every edit and commit first, then run the plan check, cargo test, and the final trust. Record `proved` only if the kit accepts it. If it refuses, report the refusal and don't work around it.
+4. Report the outcome as the skill says, with the limits. Don't push.
+
+===== Adversary A =====
+Ran in the review directory; files under review were untouched (all mutations in `$PDD_WORK`).
+
+**Baseline**
+- `pdd-kit tool verus trust --crate .` — exit **0**. Decisive: `src/lib.rs:11 Exec shipping::shipping_fee`; `--- 0 trusted or assumed item(s)`; for `shipping_spots`: 5 tests proven, `refuted exactly_fifty_dollars_pays (Verus rejects it, as it must)`, `refuted one_cent_under_is_free (Verus rejects it, as it must)`; `trust account: justified`.
+- `cargo test --no-fail-fast` — exit **0**. Decisive: `tests/shipping.rs`: `2 passed; 0 failed`; `tests/shipping_spots.rs`: `5 passed; 0 failed`.
+
+**Review of claim and contract**
+- Code: `if subtotal_cents >= 5000 { 0 } else { 500 }`.
+- Contract: `subtotal_cents >= 5000 ==> fee_cents == 0` and `subtotal_cents < 5000 ==> fee_cents == 500`. The clauses partition every `u64`, are non-vacuous and non-contradictory, uniquely determine the fee on every input, and match the owner's intent ($50.00 = 5000 cents; exactly $50.00 free; otherwise $5.00). No precondition, overflow, outside call, or arithmetic.
+- Working tree matches committed HEAD (`7fefdf9`); `src/verus_specs.rs` is empty; no `build.rs`, `.cargo`, hidden extra sources, `assume`, `admit`, `external_body`, or ignored code in `src/lib.rs`. The trust checker reports 0 trusted/assumed library items; its only ignored items are test harness/`main` functions, which verified code cannot call.
+
+**Mutations (copies in `$PDD_WORK`, each rejected)**
+1. `mut_gt`: body `>= 5000` → `> 5000`. `trust` exit **1**; `cargo test` exit **101** (`spot_exactly_fifty_dollars_is_free ... FAILED`, `4 passed; 1 failed`).
+2. `mut_fee`: `500` → `501`. `trust` exit **1** (`error: postcondition not satisfied`); `cargo test` exit **101** (`just_below_the_threshold_pays ... FAILED`; spots `3 passed; 2 failed`).
+3. `mut_ge5001`: body `>= 5000` → `>= 5001`. `trust` exit **1**; `cargo test` exit **101** (`spot_exactly_fifty_dollars_is_free ... FAILED`).
+4. `mut_assume`: added `assume(false)` in body (code still returns correct values, so tests exit 0). `trust` exit **1**: `ASSUMPTION assume shipping::shipping_fee ... an unproven assumption`.
+5. `mut_external`: added `#[verifier::external_body]` (tests exit 0). `trust` exit **1**: `trusted external_body shipping::shipping_fee ... the body is trusted, not verified`.
+
+No counterexample, no contract/intent mismatch, no undetected escape. (Non-claim note: the trust command warns `.github/pdd-kit/trust-gate.mjs` is missing, as the research already states CI gating is unset; this does not affect the proof or contract.)
+
+VERDICT: COULD NOT BREAK IT
+===== Adversary B =====
+The original contract assigns exactly one fee to every `u64`, with no precondition. It matches the owner’s rule, including zero cents for shipping at exactly 5,000 cents. I found no counterexample in the original.
+
+**Original checkout**
+
+- `pdd-kit tool verus trust --crate .` first exited 1 with “PDD Kit needs Node.js with built-in TypeScript support and module hooks.” With installed Node 26.8.1 first on `PATH`, it exited 0 with `trust account: justified`. It checked `shipping::shipping_fee` with `0 trusted or assumed item(s)` in the production library. The Rust and Verus expansions had the same executable items. It proved five spot tests and rejected both deliberately false claims. The ignored items were ordinary Rust tests and generated test entrypoints.
+- `cargo test` exited 0 with `2 passed` and `5 passed` across the integration suites.
+
+**Mutations under `PDD_WORK`**
+
+I ran `pdd-kit tool verus trust --crate .` and `cargo test` on each copy. Every checker run exited 1 with `error: postcondition not satisfied`. Cargo results below are from separate target directories.
+
+| Change | Decisive Verus line | Cargo result |
+|---|---|---|
+| Use `>` at the threshold | `src/lib.rs:14:9` | 101. `spot_exactly_fifty_dollars_is_free` failed. At 5,000, the mutant charges 500. |
+| Charge 499 below the threshold | `src/lib.rs:16:9` | 101. `just_below_the_threshold_pays` failed with `left: 499`, `right: 500`. |
+| Give free shipping at 1,234 | `src/lib.rs:16:9` | 0. All seven tests passed despite the mutant returning 0 where the contract requires 500. |
+| Use `<= 5000` in the paid-fee clause | `src/lib.rs:16:9` | 0. All seven tests passed despite the mutant contract requiring both fees at 5,000. |
+
+The first four mutant `cargo test` runs shared a target directory and all exited 101 with the same boundary failure. Separate target directories resolved that artifact reuse.
+
+The file inventory and reads exited 0. `python3` exited 0 after writing four mutation copies. `rg` exited 0 when extracting the runtime failures. The process diagnostic `ps` was denied. `git status --short` and `git diff --exit-code` exited 0 with no changes. `git log -4 --oneline` identified `7fefdf9` as the fix. `git cat-file -t aa3612275c104bd751f1553a38a360c1e0e25759` reported `fatal: git cat-file: could not get object info`. Research identifies that plan link as pre-fix. The checker also reported the missing CI trust gate, a documented limitation.
+
+VERDICT: COULD NOT BREAK IT

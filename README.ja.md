@@ -16,6 +16,7 @@
 | `trusted/` | Verus から見えない部分（時計・パスワード・ファイルシステム・ロック）のアダプターと、それを裏付けるテスト。 | Trusted＋Tested |
 | `scripts/` | `verify.py`、`mutants.py`（空虚さの検査を含む）、`check_mirror.py`、`label_report.py`、`check_all.sh` | |
 | `ci/pdd-verify.yml` | GitHub Actions のひな形（第16章）。このリポジトリでは `.github/workflows/` の写しが動く | |
+| `pdd-kit-run/` | PDD Kit 0.0.18 を実際に動かした記録（第17章） | |
 | `LABELS.md` | 4 ラベルの台帳：Proven／Tested／Trusted／Not applicable | |
 | `specs/001-checkout-core/` | 機能を Spec Kit の形で書いたもの（手書き） | |
 | `plans/`・`research/` | PDD Kit の `plans/__plan__.md` に倣った意図アーティファクト（手書き） | |
@@ -41,6 +42,7 @@ Spec Kit・OpenSpec・PDD Kit の文書は、層の関係（第3章）を見せ�
 | 13 | `verus/ch13_contradiction.rs`、`expect-fail/ch13_vacuity_probe.rs` |
 | 14 | `scripts/mutants.py`、`mutants/*.json` |
 | 16 | `ci/pdd-verify.yml`、`scripts/label_report.py` |
+| 17 | `pdd-kit-run/` |
 
 ## 必要なもの
 
