@@ -32,4 +32,4 @@ is the targeted clause.
 Since 2026-12-22 the Verus files have passed `verify.py` and `mutants.py` with the
 versions above; LABELS.md marks them `verified`. Re-run `scripts/check_all.sh`
 after any change to `verus/`, `expect-fail/` or `mutants/`.
-2026-12-22 以降、Verus のファイルは上の版で verify.py・mutants.py を通った（LABELS.md は verified）。変更したら check_all.sh をやり直す。
+2026-12-22 以降、Verus のファイルは上のバージョンで verify.py・mutants.py を通った（LABELS.md は verified）。変更したら check_all.sh をやり直す。

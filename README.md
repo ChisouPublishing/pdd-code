@@ -72,7 +72,9 @@ scripts/check_all.sh                      # all of the above
 ## PDD Kit
 
 PDD Kit (githubnext/pdd-kit, MIT, research prototype by Microsoft Research and
-GitHub Next) is **not required** to run this code. The book shows where its
+GitHub Next) is **not required** to run this code, except in `pdd-kit-run/`, the record of a
+real run: it uses the Verus version pinned by PDD Kit, and its `trust` check needs
+PDD Kit (see `pdd-kit-run/README.md`). The book shows where its
 `pdd-plan` / `pdd-prove` / `pdd-ship` skills fit. Do not confuse it with
 `itai-gendler/pdd-kit` (Product-Driven Development, `npx pdd-toolkit`), a
 different project with the same abbreviation.

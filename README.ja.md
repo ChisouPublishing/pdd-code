@@ -22,7 +22,7 @@
 | `plans/`・`research/` | PDD Kit の `plans/__plan__.md` に倣った意図アーティファクト（手書き） | |
 | `docs/adr/` | サンプルの ADR | |
 | `docs/openspec-example/` | Spec Delta を含む OpenSpec の変更の例（手書き） | |
-| `VALIDATION.md` | 何を、どの版で実行し、結果はどうだったか | |
+| `VALIDATION.md` | 何を、どのバージョンで実行し、結果はどうだったか | |
 
 Spec Kit・OpenSpec・PDD Kit の文書は、層の関係（第3章）を見せるために、**各ツールの形に倣って手で書いたもの**であり、ツールの出力ではない。
 
@@ -64,7 +64,7 @@ scripts/check_all.sh                      # 上の全部
 
 ## PDD Kit について
 
-このコードの実行に PDD Kit は**要らない**。本では、PDD Kit（githubnext/pdd-kit、MIT、Microsoft Research と GitHub Next の研究プロトタイプ）の `pdd-plan`／`pdd-prove`／`pdd-ship` がどこに当てはまるかを示す。略称が同じ別プロジェクト `itai-gendler/pdd-kit`（Product-Driven Development、`npx pdd-toolkit`）と取り違えないこと。
+このコードの実行に PDD Kit は**要らない**。例外は、実際に動かした記録の `pdd-kit-run/` だけで、PDD Kit が固定した別のバージョンの Verus を使い、`trust` の検査には PDD Kit が要る（`pdd-kit-run/README.md`）。本では、PDD Kit（githubnext/pdd-kit、MIT、Microsoft Research と GitHub Next の研究プロトタイプ）の `pdd-plan`／`pdd-prove`／`pdd-ship` がどこに当てはまるかを示す。略称が同じ別プロジェクト `itai-gendler/pdd-kit`（Product-Driven Development、`npx pdd-toolkit`）と取り違えないこと。
 
 ## パスと CI
 

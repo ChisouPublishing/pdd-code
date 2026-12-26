@@ -23,3 +23,7 @@ Not done: the ship stage (`pdd-ship`), so CI does not check this proof.
 Repeat the checks: install PDD Kit, run `pdd-kit tool verus install`, and in `shipping/` run
 `pdd-kit tool verus trust --crate .` and `cargo test`. In our session `trust` failed until `RUSTUP_HOME` and
 `RUSTUP_TOOLCHAIN` pointed at the kit's own Rust; see Chapter 17.
+
+Without `pdd-kit`: `cargo test` runs on stable Rust, and `cargo verus verify` from Verus 0.2026.11.29.f823b28 (toolchain
+1.100.0) checks the proof of the body (1 verified, 0 errors, 2026-12-27). Verus 0.2026.12.20.7c69201, which the rest of this
+repository uses, fails here because it can't compile the `vstd` version this crate depends on.
