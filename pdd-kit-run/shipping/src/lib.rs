@@ -15,7 +15,7 @@ pub fn shipping_fee(subtotal_cents: u64) -> (fee_cents: u64)
         // An order under $50.00 pays $5.00 for shipping
         subtotal_cents < 5000 ==> fee_cents == 500,
 {
-    if subtotal_cents > 5000 {
+    if subtotal_cents >= 5000 {
         0
     } else {
         500
