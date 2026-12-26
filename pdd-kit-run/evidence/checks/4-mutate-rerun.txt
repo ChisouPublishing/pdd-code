@@ -1,0 +1,28 @@
+Rerun on 2026-12-27 by the operator, on copies of the published crate.
+
+1. mutate --kind code on the fixed crate: same result as in the run (6 of 7 caught, 1 did not compile).
+
+Mutate code: 40.0 s before the first mutant, the unmutated check 39.9 s of it. A full run reads no cache: it checks all 7 mutants itself, 7 at a time, each in 399.3 s at most.
+MUTATION code: 7 mutants of 7 sites, 6 killed, 0 survived, 1 unviable; score 100% before any equivalent is confirmed.
+Unviable: the check exited 125, as when the backend's tool refuses to read the mutated files, so no contract judged them; they count toward no score, and the gate refuses a kind where more than 50% are:
+  src/lib.rs:arithmetic@6:20  src/lib.rs:6
+    - use vstd::prelude::*;
+    + use vstd::prelude::+;
+Check: the backend's own prove command for the files, the one knowledge names (in ., 39926 ms unmutated, 399.26 s per mutant at most). Seed pdd-kit.
+Time limit: 399.3 s per mutant, ten times the unmutated check's 39.9 s and at least 60 s; a mutant that rebuilds what the unmutated check found already built may need --timeout.
+Ran 7 at a time: the unmutated check kept 1.0 cores busy and took 2.0 GiB, with 8.6 cores idle and 21.8 GiB available.
+Fixed costs: 40.0 s before the first mutant, the unmutated check 39.9 s of it; a full run reads no cache.
+Report: <work>/ev/mut-code.json
+exit 0
+
+2. mutate --kind spec on a copy with the body taken on trust: NOT reproduced. The tool stopped before
+judging any mutant, because it could not find Verus results for the two pdd_refute tests. `trust` on the
+same copy did refute both. Leaving out tests/shipping.rs, passing it as an extra input, placing the copy
+under target/ and repeating the command gave the same failure. The cause is unknown. Excerpt:
+
+NOT REFUTED exactly_fifty_dollars_pays: with --cfg pdd_refute="exactly_fifty_dollars_pays" Verus rejects it inside the test in no test target (--test shipping_spots: Verus wrote no results for shipping_spots; --lib --profile test: Verus wrote no results for shipping), so the contract allows the answer this test was written to rule out, or its failure can't be told to be the test's
+NOT REFUTED one_cent_under_is_free: with --cfg pdd_refute="one_cent_under_is_free" Verus rejects it inside the test in no test target (--test shipping_spots: Verus wrote no results for shipping_spots; --lib --profile test: Verus wrote no results for shipping), so the contract allows the answer this test was written to rule out, or its failure can't be told to be the test's
+UNPROVEN   tests/shipping_spots.rs:48  refuted tests/shipping_spots.rs::exactly_fifty_dollars_pays: the tools' output holds no evidence for it
+UNPROVEN   tests/shipping_spots.rs:56  refuted tests/shipping_spots.rs::one_cent_under_is_free: the tools' output holds no evidence for it
+trust account: 2 problem(s): read the lines above
+

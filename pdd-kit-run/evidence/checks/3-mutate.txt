@@ -1,0 +1,118 @@
+Output of `mutate` and `spec-quality` during the run, taken from the author session's log.
+Only local paths were replaced. Times are UTC.
+The "without the two pdd_refute tests" run is the one at 14:07: the author had removed them from the
+scratch copy because of the toolchain problem.
+
+[2026-12-26T14:06:33.023Z]
+$ pdd-kit tool verus mutate --kind spec --root <work>/shipping-checks/stub --work <work>/shipping-checks/mut-work --out <work>/shipping-checks/mut-spec.json --input tests/shipping_spots.rs src/lib.rs
+Exit code 1
+verus mutate couldn't run: the check fails on the unmutated files (exit 125), so no mutant can be judged. Fix the check first.
+$ cd . && sh -c 'system_program() { (pdd_dirs=; for pdd_getconf in /usr/bin/getconf /bin/getconf; do if [ -x "$pdd_getconf" ]; then pdd_dirs="$("$pdd_getconf" PATH 2>/dev/null)" || pdd_dirs=; break; fi; done; [ -n "$pdd_dirs" ] || pdd_dirs=/usr/bin:/bin; pdd_rest="$pdd_dirs:"; while [ -n "$pdd_rest" ]; do pdd_dir="${pdd_rest%%:*}"; pdd_rest="${pdd_rest#*:}"; case "$pdd_dir" in /*) if [ -f "$pdd_dir/$1" ] && [ -x "$pdd_dir/$1" ]; then printf '\''%s\n'\'' "$pdd_dir/$1"; exit 0; fi ;; esac; done; exit 1); }; system_run() { pdd_program="$(system_program "$1")" || { printf '\''%s\n'\'' "there is no $1 in the system'\''s folders, so it didn'\''t run" >&2; return 127; }; shift; "$pdd_program" "$@"; }
+tools="${PDD_KIT_TOOLS_HOME:-$HOME/.pdd-kit/tools}"
+case "$(system_run uname -s)" in MINGW* | MSYS* | CYGWIN*) tools="$(system_run cygpath -u -- "$tools")" || exit 125; exe=.exe ;; *) exe= ;; esac
+v="$tools/verus/"'\''0.2026.11.29.f823b28'\''/.verus/verus-'\''arm64-macos'\''
+if [ -f "$v/../../pdd-kit-build.json" ]; then
+  r="$tools/rust/"'\''1.100.0'\''
+  [ -f "$r/pdd-kit-build.json" ] && [ -x "$r/bin/cargo$exe" ] && [ -x "$v/cargo-verus$exe" ] || { echo "The Verus or Rust archive is incomplete. Run pdd-kit tool verus install." >&2; exit 125; }
+  export RUSTUP_HOME="$r/rustup" RUSTUP_TOOLCHAIN='\''1.100.0-aarch64-apple-darwin'\'' RUSTUP_AUTO_INSTALL=0
+  export PATH="$v:$r/bin:$PATH" VERUS_Z3_PATH="$v/z3$exe"
+  cargo() { "$v/cargo-verus$exe" "$@"; }
+fi
+o="$(mktemp)"
+trap '\''rm -f "$o"'\'' EXIT
+s=0; cargo verus verify --fwd-verus-args-to roots --tests > "$o" 2>&1 || s=$?
+cat "$o"
+if [ "$s" -ne 0 ] && [ "$s" -lt 126 ] && ! grep -Eq "verification results:: [0-9]+ verified, [1-9][0-9]* error" "$o"; then exit 125; fi
+exit "$s"'
+   Compiling proc-macro2 v1.0.109
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling verus_prettyplease v0.0.0-2026-11-01-0251
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling vstd v0.0.0-2026-11-29-0413
+   Compiling convert_case v0.4.0
+    Checking verus_builtin v0.0.0-2026-11-22-0344
+   Compiling indexmap v2.15.0
+   Compiling verus_syn v0.0.0-2026-11-01-0251
+   Compiling syn v2.0.119
+   Compiling synstructure v0.13.2
+   Compiling verus_state_machines_macros v0.0.0-2026-11-29-0413
+   Compiling verus_builtin_macros v0.0.0-2026-11-22-0344
+verification results:: 2357 verified, 0 errors
+    Checking shipping v0.1.0 (<work>/shipping-checks/mut-work/tree-1)
+verification results:: 0 verified, 0 errors
+verification results:: 0 verified, 0 errors
+verification results:: 5 verified, 0 errors
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.20s
+NOT REFUTED exactly_fifty_dollars_pays: with --cfg pdd_refute="exactly_fifty_dollars_pays" Verus rejects it inside the test in no test target (--test shipping_spots: Verus wrote no results for shipping_spots; --lib --profile test: Verus wrote no results for shipping), so the contract allows the answer this test was written to rule out, or its failure can't be told to be the test's
+NOT REFUTED one_cent_under_is_free: with --cfg pdd_refute="one_cent_under_is_free" Verus rejects it inside the test in no test target (--test shipping_spots: Verus wrote no results for shipping_spots; --lib --profile test: Verus wrote no results for shipping), so the contract allows the answer this test was written to rule out, or its failure can't be told to be the test's
+UNPROVEN   tests/shipping_spots.rs:48  refuted tests/shipping_spots.rs::exactly_fifty_dollars_pays: the tools' output holds no evidence for it
+UNPROVEN   tests/shipping_spots.rs:56  refuted tests/shipping_spots.rs::one_cent_under_is_free: the tools' output holds no evidence for it
+trust account: 2 problem(s): read the lines above
+
+[2026-12-26T14:07:18.995Z]
+$ pdd-kit tool verus mutate --kind spec --root <work>/shipping-checks/stub --work <work>/shipping-checks/mut-work --out <work>/shipping-checks/mut-spec.json --input tests/shipping_spots.rs src/lib.rs
+Mutate spec: 1.1 s before the first mutant, the unmutated check 1.0 s of it. A full run reads no cache: it checks all 11 mutants itself, 11 at a time, each in 60 s at most.
+MUTATION spec: 11 mutants of 11 sites, 8 killed, 3 survived; score 73% before any equivalent is confirmed.
+Survivors (each is a behavior nothing the check ran noticed, or an equivalent mutant):
+  src/lib.rs:constant@16:27.2  src/lib.rs:16
+    - subtotal_cents >= 5000 ==> fee_cents == 0,
+    + subtotal_cents >= 4999 ==> fee_cents == 0,
+  src/lib.rs:relational@18:24  src/lib.rs:18
+    - subtotal_cents < 5000 ==> fee_cents == 500,
+    + subtotal_cents <= 5000 ==> fee_cents == 500,
+  src/lib.rs:constant@18:26.1  src/lib.rs:18
+    - subtotal_cents < 5000 ==> fee_cents == 500,
+    + subtotal_cents < 5001 ==> fee_cents == 500,
+While you fix them, rerun with --sample <n> or --budget <seconds>, which stop at the first survivor. After your last fix, run the full set once more, directly, before the gate: a partial run just before it pays for the unmutated check again.
+Check: the backend's own check for the files, the one knowledge names (in ., 1045 ms unmutated, 60 s per mutant at most). Seed pdd-kit.
+Time limit: 60 s per mutant, ten times the unmutated check's 1.0 s and at least 60 s; a mutant that rebuilds what the unmutated check found already built may need --timeout.
+Ran 11 at a time: the unmutated check kept 1.0 cores busy and took 0.3 GiB, with 13.0 cores idle and 22.3 GiB available; 6 that timed out or ended abnormally beside others ran again alone.
+Fixed costs: 1.1 s before the first mutant, the unmutated check 1.0 s of it; a full run reads no cache.
+Report: <work>/shipping-checks/mut-spec.json
+
+[2026-12-26T14:12:51.627Z]
+$ pdd-kit tool verus mutate --kind spec --root target/pdd-scratch/stub --work target/pdd-scratch/work --out target/pdd-scratch/mut-spec.json --input tests/shipping_spots.rs src/lib.rs
+Mutate spec: 23.9 s before the first mutant, the unmutated check 23.7 s of it. A full run reads no cache: it checks all 11 mutants itself, 11 at a time, each in 237.3 s at most.
+MUTATION spec: 11 mutants of 11 sites, 11 killed, 0 survived; score 100% before any equivalent is confirmed.
+Check: the backend's own check for the files, the one knowledge names (in ., 23725 ms unmutated, 237.25 s per mutant at most). Seed pdd-kit.
+Time limit: 237.3 s per mutant, ten times the unmutated check's 23.7 s and at least 60 s; a mutant that rebuilds what the unmutated check found already built may need --timeout.
+Ran 11 at a time: the unmutated check kept 1.0 cores busy and took 1.3 GiB, with 11.5 cores idle and 25.8 GiB available.
+Fixed costs: 23.9 s before the first mutant, the unmutated check 23.7 s of it; a full run reads no cache.
+Report: <work>/shipping/target/pdd-scratch/mut-spec.json
+
+[2026-12-26T14:14:38.956Z]
+$ pdd-kit tool verus spec-quality --unit shipping_fee --phase plan --root target/pdd-scratch/stub --report target/pdd-scratch/mut-spec.json --scratch target/pdd-scratch --spec src/lib.rs --spot tests/shipping_spots.rs --out target/pdd-scratch/gate.json
+Exit code 1
+SPEC QUALITY FAIL: shipping_fee, planning, in-place.
+Problems (runs to make again):
+  - shipping_fee: <work>/shipping/target/pdd-scratch/stub/target/pdd-scratch/mut-spec.json can't be read: ENOENT: no such file or directory, open '<work>/shipping/target/pdd-scratch/stub/target/pdd-scratch/mut-spec.json'.
+  - shipping_fee: no spec mutation run (pdd-kit tool <backend> mutate --kind spec).
+Gate report: <work>/shipping/target/pdd-scratch/gate.json
+
+[2026-12-26T14:15:49.018Z]
+$ pdd-kit tool verus spec-quality --unit shipping_fee --phase plan --root <work>/shipping/target/pdd-scratch/stub --report <work>/shipping/target/pdd-scratch/mut-spec.json --scratch <work>/shipping/target/pdd-scratch --spec src/lib.rs --spot tests/shipping_spots.rs --out <work>/shipping/target/pdd-scratch/gate.json
+SPEC QUALITY PASS: shipping_fee, planning, in-place.
+  shipping_fee: spec mutants: 11 of 11 killed, score 100%
+Gate report: <work>/shipping/target/pdd-scratch/gate.json
+
+[2026-12-26T14:28:07.852Z]
+$ pdd-kit tool verus mutate --kind code --work <work>/shipping-checks/mut-code-work --out <work>/shipping-checks/mut-code.json --input src/verus_specs.rs --input tests/shipping_spots.rs src/lib.rs
+Mutate code: 34.5 s before the first mutant, the unmutated check 34.3 s of it. A full run reads no cache: it checks all 7 mutants itself, 7 at a time, each in 343 s at most.
+MUTATION code: 7 mutants of 7 sites, 6 killed, 0 survived, 1 unviable; score 100% before any equivalent is confirmed.
+Unviable: the check exited 125, as when the backend's tool refuses to read the mutated files, so no contract judged them; they count toward no score, and the gate refuses a kind where more than 50% are:
+  src/lib.rs:arithmetic@6:20  src/lib.rs:6
+    - use vstd::prelude::*;
+    + use vstd::prelude::+;
+Check: the backend's own prove command for the files, the one knowledge names (in ., 34295 ms unmutated, 342.95 s per mutant at most). Seed pdd-kit.
+Time limit: 343 s per mutant, ten times the unmutated check's 34.3 s and at least 60 s; a mutant that rebuilds what the unmutated check found already built may need --timeout.
+Ran 7 at a time: the unmutated check kept 1.0 cores busy and took 1.2 GiB, with 12.5 cores idle and 23.0 GiB available.
+Fixed costs: 34.5 s before the first mutant, the unmutated check 34.3 s of it; a full run reads no cache.
+Report: <work>/shipping-checks/mut-code.json
+
+[2026-12-26T14:30:13.435Z]
+$ pdd-kit tool verus spec-quality --unit shipping_fee --phase prove --report <work>/shipping-checks/mut-code.json --scratch <work>/shipping-checks --source src/lib.rs --spec src/lib.rs --spec src/verus_specs.rs --spot tests/shipping_spots.rs --out <work>/shipping-checks/gate-code.json
+SPEC QUALITY PASS: shipping_fee, after the proof, in-place.
+  shipping_fee: code mutants: 6 of 6 killed, 1 unviable and never judged, score 100%
+Gate report: <work>/shipping-checks/gate-code.json
